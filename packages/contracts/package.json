@@ -1,0 +1,13 @@
+{
+  "name": "@beam/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HTTP contract between the front end and the API (types only).",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

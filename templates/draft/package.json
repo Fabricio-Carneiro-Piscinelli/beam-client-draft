@@ -1,0 +1,9 @@
+{
+  "name": "beam-draft",
+  "private": true,
+  "type": "module",
+  "description": "Screen draft created by Beam Client Draft. Dependencies come from the Studio runtime (node_modules linked on creation).",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  }
+}

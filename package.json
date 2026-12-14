@@ -1,0 +1,25 @@
+{
+  "name": "beam-client-draft",
+  "private": true,
+  "description": "Beam Client Draft: the client describes a need in the chat and an Anthropic agent sketches the screens with the Beam Design System.",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,cyan \"npm run dev -w @beam/api\" \"npm run dev -w @beam/web\"",
+    "build": "npm run build -w @beam/web",
+    "start": "npm run start -w @beam/api",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc --noEmit -p templates/draft",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    ports:
+      - "4000:4000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      DATA_DIR: /data
+    volumes:
+      - beam-data:/data
+    restart: unless-stopped
+
+volumes:
+  beam-data:

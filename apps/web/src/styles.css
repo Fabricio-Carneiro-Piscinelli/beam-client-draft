@@ -1,0 +1,6 @@
+/*
+ * Tailwind CSS v4 with the Beam Design System theme. The Studio classes live in the components;
+ * the theme (colors, text, radii, shadows) comes from @beam/ds and is the same as in the draft screens.
+ */
+@import "tailwindcss" source("./");
+@import "@beam/ds/theme.css";

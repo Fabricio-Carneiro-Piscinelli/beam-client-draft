@@ -1,0 +1,243 @@
+/*
+ * Beam Design System: Tailwind CSS v4 theme.
+ * Source: beamdynamics.io (assets/css/platform.css, "Beam Design System 2.0", Primitive and
+ * Semantic collections, and assets/css/site.css for the brand).
+ *
+ * Import it after Tailwind, in the app's entry CSS:
+ *
+ *   @import "tailwindcss";
+ *   @import "@beam/ds/theme.css";
+ *
+ * Tailwind's default palette, text scale, radii and shadows are replaced with Beam's:
+ * `bg-blue-400`, `text-fg-muted`, `border-line-subtle`, `rounded-lg`, `shadow-md` are already Beam's
+ * values and no other colors exist. Use the semantic tokens; the primitives cover the rest.
+ */
+
+/* Classes used by the DS components (Tailwind does not scan node_modules on its own). */
+@source "../components";
+
+/* `static`: every variable exists in :root, also for charts and inline styles. */
+@theme static {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* ---------- Primitive: neutral ---------- */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #fafbfd;
+  --color-neutral-75: #f9fafc;
+  --color-neutral-100: #f5f7fb;
+  --color-neutral-200: #edeff4;
+  --color-neutral-300: #e6e8f0;
+  --color-neutral-400: #d8dae5;
+  --color-neutral-500: #c1c4d6;
+  --color-neutral-600: #8f95b2;
+  --color-neutral-700: #696f8c;
+  --color-neutral-800: #474d66;
+  --color-neutral-900: #1b203a;
+  --color-neutral-950: #161a30;
+
+  /* ---------- Primitive: colors ---------- */
+  --color-blue-50: #f3f6ff;
+  --color-blue-100: #e6edff;
+  --color-blue-200: #d6e0ff;
+  --color-blue-300: #9db5ff;
+  --color-blue-400: #1371fe;
+  --color-blue-500: #2952cc;
+  --color-blue-600: #1f3d99;
+
+  --color-green-50: #f5fbf8;
+  --color-green-100: #eef8f4;
+  --color-green-200: #dcf2ea;
+  --color-green-300: #a3e6cd;
+  --color-green-400: #52bd94;
+  --color-green-500: #429777;
+  --color-green-600: #317159;
+
+  --color-yellow-50: #fff6eb;
+  --color-yellow-100: #ffefd2;
+  --color-yellow-200: #ffdfa6;
+  --color-yellow-300: #ffc979;
+  --color-yellow-400: #ff9900;
+  --color-yellow-500: #c07300;
+  --color-yellow-600: #824701;
+
+  --color-red-50: #faeeee;
+  --color-red-100: #f9dada;
+  --color-red-200: #f4b6b6;
+  --color-red-300: #ee9191;
+  --color-red-400: #d14343;
+  --color-red-500: #a73636;
+  --color-red-600: #7d2828;
+
+  --color-violet-50: #f8f7fd;
+  --color-violet-100: #e7e4f9;
+  --color-violet-200: #d0caf4;
+  --color-violet-300: #b8afee;
+  --color-violet-400: #897ae3;
+  --color-violet-500: #6e62b6;
+  --color-violet-600: #524988;
+
+  --color-teal-100: #d3f5f7;
+  --color-teal-400: #25cbd6;
+  --color-teal-500: #10899e;
+  --color-teal-600: #0f5156;
+
+  --color-pink-100: #fbddf3;
+  --color-pink-400: #ed55c2;
+  --color-pink-600: #8e3374;
+
+  --color-orange-100: #f8e3da;
+  --color-orange-400: #de7548;
+  --color-orange-500: #b25e3a;
+  --color-orange-600: #85462b;
+
+  /* ---------- Semantic: products (Manage, Insights, Integrate) ---------- */
+  --color-manage: var(--color-blue-400);
+  --color-insights: var(--color-yellow-400);
+  --color-integrate: var(--color-violet-400);
+
+  /* ---------- Semantic: surfaces (bg-*) ---------- */
+  --color-surface: var(--color-neutral-0);
+  --color-surface-canvas: var(--color-neutral-50);
+  --color-surface-muted: var(--color-neutral-100);
+  --color-surface-strong: var(--color-neutral-200);
+  --color-surface-selected: var(--color-blue-50);
+  --color-overlay: rgb(7 11 26 / 0.5);
+
+  /* ---------- Semantic: text and icons (text-*) ---------- */
+  --color-fg-strong: var(--color-neutral-950);
+  --color-fg-heading: var(--color-neutral-900);
+  --color-fg: var(--color-neutral-800);
+  --color-fg-muted: var(--color-neutral-700);
+  --color-fg-subtle: var(--color-neutral-600);
+  --color-fg-placeholder: var(--color-neutral-500);
+  --color-fg-on-action: #ffffff;
+  --color-link: var(--color-blue-400);
+  --color-icon: var(--color-neutral-600);
+  --color-icon-muted: var(--color-neutral-500);
+
+  /* ---------- Semantic: borders (border-*, divide-*) ---------- */
+  --color-line: var(--color-neutral-400);
+  --color-line-subtle: var(--color-neutral-300);
+  --color-line-strong: var(--color-neutral-600);
+
+  /* ---------- Semantic: action and states ---------- */
+  --color-action: var(--color-blue-400);
+  --color-action-hover: #2a80ff;
+  --color-action-pressed: var(--color-blue-500);
+  --color-positive: var(--color-green-400);
+  --color-warning: var(--color-yellow-400);
+  --color-negative: var(--color-red-400);
+  --color-info: var(--color-blue-400);
+  --color-focus: #38bdf8;
+
+  /* ---------- Brand and site (dark backgrounds) ---------- */
+  --color-void: #0b1227;
+  --color-deep: #10193a;
+  --color-night: #070b1a;
+  --color-panel-dark: #172152;
+  --color-paper: #f6f8fd;
+  --color-mist: #eef2fb;
+  --color-cyan: #38bdf8;
+  --color-glow: #8fdcff;
+  --color-on-dark: #eef1ff;
+  --color-on-dark-muted: #b7c0e2;
+
+  /* ---------- Typography ---------- */
+  --font-sans: Poppins, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  --text-2xs: 10px;
+  --text-2xs--line-height: 16px;
+  --text-xs: 11px;
+  --text-xs--line-height: 16px;
+  --text-sm: 12px;
+  --text-sm--line-height: 18px;
+  /* 13px: buttons, fields, menus and form labels. */
+  --text-ui: 13px;
+  --text-ui--line-height: 20px;
+  --text-md: 14px;
+  --text-md--line-height: 22px;
+  --text-lg: 16px;
+  --text-lg--line-height: 24px;
+  --text-xl: 18px;
+  --text-xl--line-height: 24px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 32px;
+  --text-3xl--line-height: 40px;
+
+  /* ---------- Radius: sm 4, md 6, lg 8 (product); xl and 2xl (site cards) ---------- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 20px;
+
+  /* ---------- Shadow ---------- */
+  --shadow-sm: 0 1px 2px rgb(22 26 48 / 0.06);
+  --shadow-md: 0 16px 40px rgb(27 35 64 / 0.12);
+  --shadow-drawer: -12px 0 40px rgb(22 26 48 / 0.12);
+  --shadow-modal: 0 34px 90px rgb(4 8 24 / 0.4), 0 0 0 1px rgb(11 16 36 / 0.05);
+  --shadow-action: 0 10px 30px rgb(19 113 254 / 0.36);
+
+  --animate-spin: spin 0.7s linear infinite;
+}
+
+/* ---------- Brand gradients ---------- */
+@utility bg-headbar {
+  background-image: linear-gradient(90deg, #1371fe 0%, #00f0ff 100%);
+}
+
+@utility bg-beta {
+  background-image: linear-gradient(90deg, #5aa9e8, #2f4ea3);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(92deg, #8fdcff 0%, #38bdf8 40%, #1371fe 100%);
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  /* AppShell fills its container's height: html, body and the app root need a height. */
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--color-surface-canvas);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-md);
+    line-height: var(--text-md--line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--color-link);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-blue-200);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-spin {
+      animation-duration: 2s;
+    }
+  }
+}

@@ -1,0 +1,12 @@
+/*
+ * Beam fonts (the site uses the same @fontsource files, served locally).
+ * Plain CSS, outside Tailwind: import it from JS so the bundler copies the font files.
+ *
+ *   import '@beam/ds/fonts.css';
+ */
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
